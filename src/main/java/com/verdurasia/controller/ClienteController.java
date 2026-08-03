@@ -22,9 +22,11 @@ public class ClienteController {
     private final ClienteService service;
 
     @GetMapping
-    @Operation(summary = "Listar todos los clientes")
-    public Page<ClienteDto.Response> listar(@PageableDefault(size = 20) Pageable pageable) {
-        return service.listar(pageable);
+    @Operation(summary = "Listar todos los clientes, con filtro opcional por nombre")
+    public Page<ClienteDto.Response> listar(
+            @PageableDefault(size = 20) Pageable pageable,
+            @RequestParam(required = false) String nombre) {
+        return service.listar(pageable, nombre);
     }
 
     @GetMapping("/{id}")

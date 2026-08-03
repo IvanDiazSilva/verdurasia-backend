@@ -17,8 +17,11 @@ public class ClienteService {
 
     private final ClienteRepository repo;
 
-    public Page<ClienteDto.Response> listar(Pageable pageable) {
-        return repo.findAll(pageable).map(this::toResponse);
+    public Page<ClienteDto.Response> listar(Pageable pageable, String nombre) {
+        if (nombre == null || nombre.isBlank()) {
+            return repo.findAll(pageable).map(this::toResponse);
+        }
+        return repo.findByNombreContainingIgnoreCase(nombre.trim(), pageable).map(this::toResponse);
     }
 
     public ClienteDto.Response obtener(Long id) {
