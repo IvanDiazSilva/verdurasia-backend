@@ -21,8 +21,11 @@ public class PedidoService {
     private final ClienteRepository clienteRepo;
     private final ProductoRepository productoRepo;
 
-    public Page<PedidoDto.Response> listar(Pageable pageable) {
-        return pedidoRepo.findAll(pageable).map(this::toResponse);
+    public Page<PedidoDto.Response> listar(Pageable pageable, Pedido.Estado estado) {
+        if (estado == null) {
+            return pedidoRepo.findAll(pageable).map(this::toResponse);
+        }
+        return pedidoRepo.findByEstado(estado, pageable).map(this::toResponse);
     }
 
     public PedidoDto.Response obtener(Long id) {

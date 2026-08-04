@@ -1,6 +1,7 @@
 package com.verdurasia.controller;
 
 import com.verdurasia.dto.PedidoDto;
+import com.verdurasia.entity.Pedido;
 import com.verdurasia.service.PedidoService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -22,9 +23,11 @@ public class PedidoController {
     private final PedidoService service;
 
     @GetMapping
-    @Operation(summary = "Listar todos los pedidos")
-    public Page<PedidoDto.Response> listar(@PageableDefault(size = 20) Pageable pageable) {
-        return service.listar(pageable);
+    @Operation(summary = "Listar todos los pedidos, con filtro opcional por estado")
+    public Page<PedidoDto.Response> listar(
+            @PageableDefault(size = 20) Pageable pageable,
+            @RequestParam(required = false) Pedido.Estado estado) {
+        return service.listar(pageable, estado);
     }
 
     @GetMapping("/{id}")
